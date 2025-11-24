@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - El Paladar del Inka</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-container">
+            <div class="login-header">
+                <img src="img/logo.png" alt="El Paladar del Inka" class="login-logo">
+                <h2>Panel de Administración</h2>
+                <p>Ingresa tus credenciales</p>
+            </div>
+            <form id="loginForm" class="login-form">
+                <div class="form-group">
+                    <label for="loginUsername">
+                        <i class="fas fa-user"></i> Usuario
+                    </label>
+                    <input type="text" id="loginUsername" required placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">
+                        <i class="fas fa-lock"></i> Contraseña
+                    </label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary btn-login">
+                    <i class="fas fa-sign-in-alt"></i> Iniciar Sesión
+                </button>
+            </form>
+            <div class="login-info">
+                <p><small>Usuario por defecto: <strong>admin</strong></small></p>
+                <p><small>Contraseña por defecto: <strong>admin123</strong></small></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-dashboard" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <img src="img/logo.png" alt="Logo">
+                <h3>Admin Panel</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#orders" class="nav-item" data-section="orders">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>Pedidos</span>
+                </a>
+                <a href="#attendance" class="nav-item" data-section="attendance">
+                    <i class="fas fa-clock"></i>
+                    <span>Asistencia</span>
+                </a>
+                <a href="#employees" class="nav-item" data-section="employees">
+                    <i class="fas fa-users"></i>
+                    <span>Empleados</span>
+                </a>
+                <a href="#reports" class="nav-item" data-section="reports">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Reportes</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Configuración</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <h1 id="sectionTitle">Dashboard</h1>
+                <div class="admin-user-info">
+                    <span id="currentDateTime"></span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="adminUsername">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section id="section-dashboard" class="admin-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #28a745;">
+                                <i class="fas fa-shopping-bag"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalOrders">0</h3>
+                                <p>Pedidos Totales</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #ffc107;">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="pendingOrders">0</h3>
+                                <p>Pedidos Pendientes</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #17a2b8;">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalEmployees">0</h3>
+                                <p>Empleados Activos</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: #8B1538;">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 id="totalRevenue">S/ 0</h3>
+                                <p>Ingresos del Mes</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-charts">
+                        <div class="chart-card">
+                            <h3>Pedidos Recientes</h3>
+                            <div id="recentOrdersList"></div>
+                        </div>
+                        <div class="chart-card">
+                            <h3>Empleados Presentes Hoy</h3>
+                            <div id="presentEmployeesList"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Orders Section -->
+                <section id="section-orders" class="admin-section">
+                    <div class="section-toolbar">
+                        <input type="search" placeholder="Buscar pedido..." class="search-input">
+                        <select class="filter-select">
+                            <option value="all">Todos los Estados</option>
+                            <option value="pending">Pendiente</option>
+                            <option value="confirmed">Confirmado</option>
+                            <option value="delivered">Entregado</option>
+                            <option value="cancelled">Cancelado</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Cliente</th>
+                                    <th>Teléfono</th>
+                                    <th>Dirección</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Fecha</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                                <!-- Orders will be rendered here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Attendance Section -->
+                <section id="section-attendance" class="admin-section">
+                    <div class="attendance-header">
+                        <h3>Registro de Asistencia</h3>
+                        <button class="btn btn-primary" onclick="openAttendanceModal()">
+                            <i class="fas fa-plus"></i> Nuevo Registro
+                        </button>
+                    </div>
+
+                    <div class="attendance-filters">
+                        <input type="date" id="attendanceDate" class="filter-input">
+                        <select id="attendanceEmployee" class="filter-select">
+                            <option value="all">Todos los Empleados</option>
+                        </select>
+                        <button class="btn btn-secondary" onclick="filterAttendance()">
+                            <i class="fas fa-filter"></i> Filtrar
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Empleado</th>
+                                    <th>Fecha</th>
+                                    <th>Entrada</th>
+                                    <th>Salida</th>
+                                    <th>Refrigerio (min)</th>
+                                    <th>Horas Trabajadas</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <!-- Attendance records will be rendered here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Employees Section -->
+                <section id="section-employees" class="admin-section">
+                    <div class="section-toolbar">
+                        <button class="btn btn-primary" onclick="openEmployeeModal()">
+                            <i class="fas fa-user-plus"></i> Nuevo Empleado
+                        </button>
+                    </div>
+
+                    <div class="employees-grid" id="employeesGrid">
+                        <!-- Employees will be rendered here -->
+                    </div>
+                </section>
+
+                <!-- Reports Section -->
+                <section id="section-reports" class="admin-section">
+                    <div class="reports-container">
+                        <h3>Generar Reportes</h3>
+                        
+                        <div class="report-options">
+                            <div class="report-card">
+                                <i class="fas fa-calendar-alt"></i>
+                                <h4>Reporte Mensual de Asistencia</h4>
+                                <select id="reportMonth" class="filter-select">
+                                    <option value="0">Enero</option>
+                                    <option value="1">Febrero</option>
+                                    <option value="2">Marzo</option>
+                                    <option value="3">Abril</option>
+                                    <option value="4">Mayo</option>
+                                    <option value="5">Junio</option>
+                                    <option value="6">Julio</option>
+                                    <option value="7">Agosto</option>
+                                    <option value="8">Septiembre</option>
+                                    <option value="9">Octubre</option>
+                                    <option value="10">Noviembre</option>
+                                    <option value="11">Diciembre</option>
+                                </select>
+                                <select id="reportYear" class="filter-select">
+                                    <option value="2025">2025</option>
+                                    <option value="2024">2024</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="generateMonthlyReport()">
+                                    <i class="fas fa-file-pdf"></i> Generar PDF
+                                </button>
+                            </div>
+
+                            <div class="report-card">
+                                <i class="fas fa-chart-bar"></i>
+                                <h4>Reporte de Ventas</h4>
+                                <input type="date" id="salesStartDate" class="filter-input">
+                                <input type="date" id="salesEndDate" class="filter-input">
+                                <button class="btn btn-primary" onclick="generateSalesReport()">
+                                    <i class="fas fa-file-excel"></i> Generar Excel
+                                </button>
+                            </div>
+
+                            <div class="report-card">
+                                <i class="fas fa-users-cog"></i>
+                                <h4>Reporte de Empleados</h4>
+                                <select id="employeeReportType" class="filter-select">
+                                    <option value="all">Todos</option>
+                                    <option value="active">Activos</option>
+                                    <option value="inactive">Inactivos</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="generateEmployeeReport()">
+                                    <i class="fas fa-file-csv"></i> Generar CSV
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="reportPreview" class="report-preview"></div>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="section-settings" class="admin-section">
+                    <div class="settings-container">
+                        <h3>Configuración del Sistema</h3>
+                        
+                        <div class="settings-card">
+                            <h4><i class="fas fa-clock"></i> Horarios de Trabajo</h4>
+                            <form id="workScheduleForm">
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Hora de Entrada</label>
+                                        <input type="time" id="workStartTime" value="09:00">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Hora de Salida</label>
+                                        <input type="time" id="workEndTime" value="18:00">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Duración de Refrigerio (minutos)</label>
+                                        <input type="number" id="breakDuration" value="60" min="0" max="120">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Horas de Trabajo Diarias</label>
+                                        <input type="number" id="dailyWorkHours" value="8" min="1" max="12" step="0.5">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Guardar Configuración
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h4><i class="fas fa-phone"></i> Configuración de WhatsApp</h4>
+                            <form id="whatsappSettingsForm">
+                                <div class="form-group">
+                                    <label>Número de WhatsApp de la Empresa</label>
+                                    <input type="tel" id="businessWhatsapp" value="+51984123456" placeholder="+51 999 999 999">
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Guardar
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="settings-card">
+                            <h4><i class="fas fa-key"></i> Cambiar Contraseña</h4>
+                            <form id="passwordChangeForm">
+                                <div class="form-group">
+                                    <label>Contraseña Actual</label>
+                                    <input type="password" id="currentPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Nueva Contraseña</label>
+                                    <input type="password" id="newPassword" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Confirmar Nueva Contraseña</label>
+                                    <input type="password" id="confirmPassword" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-lock"></i> Cambiar Contraseña
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal-admin">
+        <div class="modal-admin-overlay"></div>
+        <div class="modal-admin-content">
+            <div class="modal-admin-header">
+                <h3 id="employeeModalTitle">Nuevo Empleado</h3>
+                <button class="modal-close" onclick="closeEmployeeModal()">&times;</button>
+            </div>
+            <form id="employeeForm" class="modal-admin-body">
+                <input type="hidden" id="employeeId">
+                <div class="form-group">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="employeeName" required>
+                </div>
+                <div class="form-group">
+                    <label>DNI *</label>
+                    <input type="text" id="employeeDNI" required maxlength="8">
+                </div>
+                <div class="form-group">
+                    <label>Cargo *</label>
+                    <select id="employeePosition" required>
+                        <option value="">Seleccionar...</option>
+                        <option value="Maestro Pizzero">Maestro Pizzero</option>
+                        <option value="Ayudante de Cocina">Ayudante de Cocina</option>
+                        <option value="Mesero">Mesero</option>
+                        <option value="Cajero">Cajero</option>
+                        <option value="Delivery">Delivery</option>
+                        <option value="Limpieza">Limpieza</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Teléfono</label>
+                    <input type="tel" id="employeePhone">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="employeeEmail">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Fecha de Ingreso</label>
+                        <input type="date" id="employeeStartDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Salario Mensual (S/)</label>
+                        <input type="number" id="employeeSalary" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Horario de Trabajo</label>
+                    <select id="employeeSchedule">
+                        <option value="morning">Mañana (9:00 - 17:00)</option>
+                        <option value="afternoon">Tarde (13:00 - 21:00)</option>
+                        <option value="night">Noche (17:00 - 01:00)</option>
+                        <option value="full">Tiempo Completo (9:00 - 18:00)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Horas de Trabajo Diarias</label>
+                    <input type="number" id="employeeWorkHours" min="1" max="12" step="0.5" value="8">
+                </div>
+                <div class="modal-admin-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeEmployeeModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Attendance Modal -->
+    <div id="attendanceModal" class="modal-admin">
+        <div class="modal-admin-overlay"></div>
+        <div class="modal-admin-content">
+            <div class="modal-admin-header">
+                <h3>Registrar Asistencia</h3>
+                <button class="modal-close" onclick="closeAttendanceModal()">&times;</button>
+            </div>
+            <form id="attendanceForm" class="modal-admin-body">
+                <div class="form-group">
+                    <label>Empleado *</label>
+                    <select id="attendanceEmployeeSelect" required>
+                        <option value="">Seleccionar empleado...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Fecha *</label>
+                    <input type="date" id="attendanceFormDate" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Hora de Entrada *</label>
+                        <input type="time" id="attendanceCheckIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora de Salida</label>
+                        <input type="time" id="attendanceCheckOut">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tiempo de Refrigerio (minutos)</label>
+                    <input type="number" id="attendanceBreak" min="0" max="120" value="60">
+                </div>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="attendanceNotes" rows="3"></textarea>
+                </div>
+                <div class="attendance-summary" id="attendanceSummary" style="display: none;">
+                    <h4>Resumen</h4>
+                    <p><strong>Horas Totales:</strong> <span id="totalHours">0</span> horas</p>
+                    <p><strong>Horas de Trabajo:</strong> <span id="workHours">0</span> horas</p>
+                </div>
+                <div class="modal-admin-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeAttendanceModal()">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin.js"></script>
+</body>
+</html>

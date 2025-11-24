@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - El Paladar del Inka</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="index.html"><img src="img/logo.png" alt="El Paladar del Inka"></a>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="nosotros.html">NOSOTROS</a></li>
+                        <li class="dropdown">
+                            <a href="menu.html" class="active">MENÚ <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="#promociones">🎉 Promociones</a></li>
+                                <li><a href="#pizzas">🍕 Pizzas</a></li>
+                                <li><a href="#pastas">🍝 Pastas</a></li>
+                                <li><a href="#bebidas">🥤 Bebidas</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="galeria.html">GALERÍA</a></li>
+                        <li><a href="contacto.html">CONTACTO</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="#" class="cart-btn">
+                            🛒 Carrito <span class="cart-count">(0)</span>
+                        </a>
+                        <a href="admin.html" class="admin-btn">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header menu-header">
+        <div class="container">
+            <h1>NUESTRO MENÚ</h1>
+            <p>Explora todos nuestros deliciosos productos</p>
+        </div>  
+    </section>
+
+    <!-- Menu Categories -->
+
+
+    <!-- Promociones Section -->
+    <section class="menu-section promociones-section" id="promociones" data-category="promociones">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">🎉 PROMOCIONES ESPECIALES 🎉</h2>
+                <div class="title-underline"></div>
+                <p>¡Ofertas que no puedes perderte!</p>
+            </div>
+
+            <div class="promotions-grid">
+                <div class="promo-card">
+                    <div class="promo-badge">-20%</div>
+                    <div class="promo-image">
+                        <img src="img/promo-combo.jpg" alt="Combo Familiar">
+                    </div>
+                    <div class="promo-details">
+                        <h3>COMBO FAMILIAR</h3>
+                        <p>2 Pizzas Familiares + 2 Gaseosas 1.5L</p>
+                        <div class="promo-prices">
+                            <span class="old-price">S/ 120.00</span>
+                            <span class="new-price">S/ 96.00</span>
+                        </div>
+                        <button class="btn-add-cart" data-name="Combo Familiar" data-price="96" data-size="Combo">
+                            Agregar <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge hot">HOT</div>
+                    <div class="promo-image">
+                        <img src="img/promo-martes.jpg" alt="Martes 2x1">
+                    </div>
+                    <div class="promo-details">
+                        <h3>MARTES 2x1</h3>
+                        <p>Lleva 2 pizzas medianas al precio de 1</p>
+                        <div class="promo-prices">
+                            <span class="new-price">Desde S/ 35.00</span>
+                        </div>
+                        <button class="btn-add-cart" data-name="Martes 2x1" data-price="35" data-size="Promo">
+                            Agregar <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge">NUEVO</div>
+                    <div class="promo-image">
+                        <img src="img/promo-estudiante.jpg" alt="Descuento Estudiante">
+                    </div>
+                    <div class="promo-details">
+                        <h3>DESCUENTO ESTUDIANTE</h3>
+                        <p>15% de descuento con carnet universitario</p>
+                        <div class="promo-prices">
+                            <span class="new-price">Desde S/ 30.00</span>
+                        </div>
+                        <button class="btn-add-cart" data-name="Descuento Estudiante" data-price="30" data-size="Promo">
+                            Agregar <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="promo-card">
+                    <div class="promo-badge special">⭐</div>
+                    <div class="promo-image">
+                        <img src="img/promo-happy.jpg" alt="Happy Hour">
+                    </div>
+                    <div class="promo-details">
+                        <h3>HAPPY HOUR</h3>
+                        <p>3pm - 6pm: Pizza Personal + Bebida</p>
+                        <div class="promo-prices">
+                            <span class="new-price">S/ 25.00</span>
+                        </div>
+                        <button class="btn-add-cart" data-name="Happy Hour" data-price="25" data-size="Combo">
+                            Agregar <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pizzas Section -->
+    <section class="menu-section" id="pizzas" data-category="pizzas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">PIZZAS ARTESANALES</h2>
+                <div class="title-underline"></div>
+                <p>Masa artesanal fermentada 48 horas</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- MAMA OCLLO -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/mama-ocllo.jpg" alt="Mama Ocllo">
+                    </div>
+                    <div class="item-details">
+                        <h3>MAMA OCLLO</h3>
+                        <p class="item-subtitle">Ex Super Inka</p>
+                        <p class="item-description">Jamón, chorizo, tocino, salchicha, champiñón.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="25">Personal - S/ 25</button>
+                            <button class="size-btn active" data-price="42">Mediana - S/ 42</button>
+                            <button class="size-btn" data-price="58">Familiar - S/ 58</button>
+                            <button class="size-btn" data-price="78">Pachacuteq - S/ 78</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <!-- PALADAR DEL INKA -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/paladar.jpg" alt="Paladar del Inka">
+                        <span class="item-badge special">Especial</span>
+                    </div>
+                    <div class="item-details">
+                        <h3>PALADAR DEL INKA</h3>
+                        <p class="item-description">Jamón, salame, tocino, huevo y tomate.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="23">Personal - S/ 23</button>
+                            <button class="size-btn active" data-price="39">Mediana - S/ 39</button>
+                            <button class="size-btn" data-price="53">Familiar - S/ 53</button>
+                            <button class="size-btn" data-price="72">Pachacuteq - S/ 72</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <!-- PACHAMAMÁ -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/pachamama.jpg" alt="Pachamamá">
+                        <span class="item-badge">Popular</span>
+                    </div>
+                    <div class="item-details">
+                        <h3>PACHAMAMÁ</h3>
+                        <p class="item-subtitle">Ex Presidencial</p>
+                        <p class="item-description">Chorizo, tocino, salchicha y jamón York.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="20">Personal - S/ 20</button>
+                            <button class="size-btn active" data-price="35">Mediana - S/ 35</button>
+                            <button class="size-btn" data-price="48">Familiar - S/ 48</button>
+                            <button class="size-btn" data-price="65">Pachacuteq - S/ 65</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <!-- CAPRICHO DEL INKA -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/capricho.jpg" alt="Capricho del Inka">
+                        <span class="item-badge best">Best Seller</span>
+                    </div>
+                    <div class="item-details">
+                        <h3>CAPRICHO DEL INKA</h3>
+                        <p class="item-description">Tocino, peperoni, cebolla, aceituna y pimentón.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="22">Personal - S/ 22</button>
+                            <button class="size-btn active" data-price="38">Mediana - S/ 38</button>
+                            <button class="size-btn" data-price="52">Familiar - S/ 52</button>
+                            <button class="size-btn" data-price="70">Pachacuteq - S/ 70</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <!-- WIRACOCHA -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/wiracocha.jpg" alt="Wiracocha">
+                    </div>
+                    <div class="item-details">
+                        <h3>WIRACOCHA</h3>
+                        <p class="item-description">Jamón, tocino, calabresa, champiñón, aceituna, cebolla y pimentón.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="24">Personal - S/ 24</button>
+                            <button class="size-btn active" data-price="40">Mediana - S/ 40</button>
+                            <button class="size-btn" data-price="55">Familiar - S/ 55</button>
+                            <button class="size-btn" data-price="75">Pachacuteq - S/ 75</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+
+                <!-- SIPAS -->
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/sipas.jpg" alt="Sipas">
+                    </div>
+                    <div class="item-details">
+                        <h3>SIPAS</h3>
+                        <p class="item-subtitle">Ex Casa</p>
+                        <p class="item-description">Jamón inglés, chorizo y tocino.</p>
+                        <div class="item-sizes">
+                            <button class="size-btn" data-price="21">Personal - S/ 21</button>
+                            <button class="size-btn active" data-price="36">Mediana - S/ 36</button>
+                            <button class="size-btn" data-price="49">Familiar - S/ 49</button>
+                            <button class="size-btn" data-price="67">Pachacuteq - S/ 67</button>
+                        </div>
+                        <button class="btn-add-cart">Agregar al Carrito <i class="fas fa-shopping-cart"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pastas Section -->
+    <section class="menu-section pastas-bg" id="pastas" data-category="pastas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">PASTAS FRESCAS</h2>
+                <div class="title-underline"></div>
+                <p>Elaboradas diariamente con ingredientes selectos</p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/carbonara.jpg" alt="Carbonara">
+                    </div>
+                    <div class="item-details">
+                        <h3>CARBONARA</h3>
+                        <p class="item-description">Pasta fresca con tocino, crema, parmesano y huevo.</p>
+                        <div class="item-price">S/ 32.00</div>
+                        <button class="btn-add-cart" data-name="Carbonara" data-price="32" data-size="Plato">
+                            Agregar al Carrito <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/bolognesa.jpg" alt="Boloñesa">
+                    </div>
+                    <div class="item-details">
+                        <h3>BOLOÑESA</h3>
+                        <p class="item-description">Salsa de carne molida, tomate, hierbas aromáticas.</p>
+                        <div class="item-price">S/ 28.00</div>
+                        <button class="btn-add-cart" data-name="Boloñesa" data-price="28" data-size="Plato">
+                            Agregar al Carrito <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/alfredo.jpg" alt="Alfredo">
+                    </div>
+                    <div class="item-details">
+                        <h3>ALFREDO</h3>
+                        <p class="item-description">Cremosa salsa blanca con parmesano y mantequilla.</p>
+                        <div class="item-price">S/ 30.00</div>
+                        <button class="btn-add-cart" data-name="Alfredo" data-price="30" data-size="Plato">
+                            Agregar al Carrito <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-item">
+                    <div class="item-image">
+                        <img src="img/pesto.jpg" alt="Pesto">
+                    </div>
+                    <div class="item-details">
+                        <h3>PESTO</h3>
+                        <p class="item-description">Albahaca fresca, piñones, ajo, parmesano y aceite de oliva.</p>
+                        <div class="item-price">S/ 33.00</div>
+                        <button class="btn-add-cart" data-name="Pesto" data-price="33" data-size="Plato">
+                            Agregar al Carrito <i class="fas fa-shopping-cart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bebidas Section -->
+    <section class="menu-section" id="bebidas" data-category="bebidas">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">BEBIDAS</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="drinks-grid">
+                <div class="drink-item">
+                    <h3>🥤 Gaseosas</h3>
+                    <ul>
+                        <li>Inca Kola <span>S/ 5.00</span></li>
+                        <li>Coca Cola <span>S/ 5.00</span></li>
+                        <li>Sprite <span>S/ 5.00</span></li>
+                        <li>Fanta <span>S/ 5.00</span></li>
+                    </ul>
+                </div>
+
+                <div class="drink-item">
+                    <h3>🍺 Cervezas</h3>
+                    <ul>
+                        <li>Cusqueña <span>S/ 12.00</span></li>
+                        <li>Pilsen <span>S/ 10.00</span></li>
+                        <li>Corona <span>S/ 15.00</span></li>
+                        <li>Heineken <span>S/ 15.00</span></li>
+                    </ul>
+                </div>
+
+                <div class="drink-item">
+                    <h3>🍹 Jugos Naturales</h3>
+                    <ul>
+                        <li>Naranja <span>S/ 8.00</span></li>
+                        <li>Maracuyá <span>S/ 8.00</span></li>
+                        <li>Piña <span>S/ 8.00</span></li>
+                        <li>Papaya <span>S/ 8.00</span></li>
+                    </ul>
+                </div>
+
+                <div class="drink-item">
+                    <h3>☕ Bebidas Calientes</h3>
+                    <ul>
+                        <li>Café Americano <span>S/ 6.00</span></li>
+                        <li>Cappuccino <span>S/ 8.00</span></li>
+                        <li>Té <span>S/ 5.00</span></li>
+                        <li>Chocolate <span>S/ 7.00</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Contact -->
+    <section class="social-section">
+        <div class="container">
+            <h2>¡SÍGUENOS EN REDES SOCIALES!</h2>
+            <div class="social-icons">
+                <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Paladar del Inka</h3>
+                    <p>Pizzería artesanal en el corazón de Cusco</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lun - Dom: 12:00 PM - 11:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +51 984 123 456</p>
+                    <p>📧 info@paladardelinka.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 El Paladar del Inka. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51984123456" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+    <script src="js/menu-filter.js"></script>
+</body>
+</html>

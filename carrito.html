@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - El Paladar del Inka</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/cart.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="index.html"><img src="img/logo.png" alt="El Paladar del Inka"></a>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="nosotros.html">NOSOTROS</a></li>
+                        <li class="dropdown">
+                            <a href="menu.html">MENÚ <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="menu.html#promociones">🎉 Promociones</a></li>
+                                <li><a href="menu.html#pizzas">🍕 Pizzas</a></li>
+                                <li><a href="menu.html#pastas">🍝 Pastas</a></li>
+                                <li><a href="menu.html#bebidas">🥤 Bebidas</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="galeria.html">GALERÍA</a></li>
+                        <li><a href="contacto.html">CONTACTO</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="carrito.html" class="cart-btn active">
+                            🛒 Carrito <span class="cart-count">(0)</span>
+                        </a>
+                        <a href="admin.html" class="admin-btn">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-shopping-cart"></i> MI CARRITO</h1>
+            <p>Revisa tu pedido antes de continuar</p>
+        </div>
+    </section>
+
+    <!-- Cart Page -->
+    <section class="cart-page-section">
+        <div class="container">
+            <div class="cart-page-grid">
+                <!-- Cart Items -->
+                <div class="cart-items-container">
+                    <div class="cart-header">
+                        <h2>Productos en tu carrito</h2>
+                        <button class="btn-clear-cart" onclick="clearCart()">
+                            <i class="fas fa-trash"></i> Vaciar Carrito
+                        </button>
+                    </div>
+                    
+                    <div id="cartItemsContainer">
+                        <!-- Cart items will be rendered here -->
+                    </div>
+                    
+                    <div class="continue-shopping">
+                        <a href="menu.html" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Seguir Comprando
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="order-summary-container">
+                    <div class="order-summary-card">
+                        <h2>Resumen del Pedido</h2>
+                        
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>Subtotal (<span id="totalItems">0</span> items)</span>
+                                <span id="subtotalAmount">S/ 0.00</span>
+                            </div>
+                            <div class="summary-row delivery-row">
+                                <span>
+                                    <i class="fas fa-truck"></i> Delivery
+                                    <small id="deliveryNote">(Se calculará al finalizar)</small>
+                                </span>
+                                <span id="deliveryAmount">S/ 0.00</span>
+                            </div>
+                            <div class="summary-row discount-row" style="display: none;">
+                                <span><i class="fas fa-tag"></i> Descuento</span>
+                                <span class="discount-amount" id="discountAmount">- S/ 0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total-row">
+                                <span>Total</span>
+                                <span id="totalAmount">S/ 0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="promo-code-section">
+                            <input type="text" id="promoCodeInput" placeholder="Código de descuento">
+                            <button class="btn-apply-promo" onclick="applyPromoCode()">
+                                Aplicar
+                            </button>
+                        </div>
+
+                        <button class="btn btn-primary btn-checkout-full" onclick="proceedToCheckout()">
+                            <i class="fas fa-credit-card"></i> Proceder al Pago
+                        </button>
+
+                        <div class="payment-methods">
+                            <p>Métodos de pago disponibles:</p>
+                            <div class="payment-icons">
+                                <i class="fab fa-cc-visa"></i>
+                                <i class="fab fa-cc-mastercard"></i>
+                                <i class="fas fa-money-bill-wave"></i>
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="security-badges">
+                        <div class="badge-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Compra Segura</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-lock"></i>
+                            <span>Datos Protegidos</span>
+                        </div>
+                        <div class="badge-item">
+                            <i class="fas fa-truck"></i>
+                            <span>Entrega Garantizada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Checkout Modal Mejorado -->
+    <div id="checkoutModalNew" class="checkout-modal-new">
+        <div class="checkout-modal-overlay"></div>
+        <div class="checkout-modal-content-new">
+            <div class="checkout-modal-header">
+                <h2><i class="fas fa-clipboard-check"></i> Finalizar Pedido</h2>
+                <button class="checkout-modal-close" onclick="closeCheckoutModalNew()">&times;</button>
+            </div>
+
+            <!-- Progress Steps -->
+            <div class="checkout-progress">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <span>Tipo de Servicio</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <span>Datos</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <span>Confirmación</span>
+                </div>
+            </div>
+
+            <div class="checkout-modal-body">
+                <!-- Step 1: Service Type -->
+                <div class="checkout-step" id="step1" style="display: block;">
+                    <h3>Selecciona el tipo de servicio</h3>
+                    <div class="service-type-grid">
+                        <div class="service-type-card" onclick="selectServiceType('delivery')">
+                            <div class="service-icon">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <h4>Delivery</h4>
+                            <p>Recibe tu pedido en la puerta de tu casa</p>
+                            <span class="service-price">Desde S/ 5.00</span>
+                        </div>
+                        <div class="service-type-card" onclick="selectServiceType('pickup')">
+                            <div class="service-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <h4>Recojo en Local</h4>
+                            <p>Retira tu pedido en nuestros locales</p>
+                            <span class="service-price">Gratis</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Customer Data -->
+                <div class="checkout-step" id="step2" style="display: none;">
+                    <form id="checkoutFormNew">
+                        <!-- Common Fields -->
+                        <div class="form-section">
+                            <h3>Información Personal</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerName">
+                                        <i class="fas fa-user"></i> Nombre Completo *
+                                    </label>
+                                    <input type="text" id="customerName" required placeholder="Ej: Juan Pérez">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerPhone">
+                                        <i class="fas fa-phone"></i> Teléfono / WhatsApp *
+                                    </label>
+                                    <input type="tel" id="customerPhone" required placeholder="+51 999 999 999">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerEmail">
+                                    <i class="fas fa-envelope"></i> Correo Electrónico (opcional)
+                                </label>
+                                <input type="email" id="customerEmail" placeholder="tu@email.com">
+                            </div>
+                        </div>
+
+                        <!-- Delivery Fields -->
+                        <div class="form-section delivery-section" id="deliveryFields" style="display: none;">
+                            <h3><i class="fas fa-map-marker-alt"></i> Dirección de Entrega</h3>
+                            <div class="form-group">
+                                <label for="customerAddress">Dirección Completa *</label>
+                                <input type="text" id="customerAddress" placeholder="Calle, número, distrito">
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerDistrict">Distrito *</label>
+                                    <select id="customerDistrict" onchange="calculateDelivery()">
+                                        <option value="">Seleccionar distrito...</option>
+                                        <option value="Cusco" data-price="5">Cusco Centro - S/ 5.00</option>
+                                        <option value="Wanchaq" data-price="7">Wanchaq - S/ 7.00</option>
+                                        <option value="Santiago" data-price="8">Santiago - S/ 8.00</option>
+                                        <option value="San Sebastián" data-price="10">San Sebastián - S/ 10.00</option>
+                                        <option value="San Jerónimo" data-price="12">San Jerónimo - S/ 12.00</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerReference">Referencia</label>
+                                    <input type="text" id="customerReference" placeholder="Casa de 2 pisos, portón verde">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pickup Fields -->
+                        <div class="form-section pickup-section" id="pickupFields" style="display: none;">
+                            <h3><i class="fas fa-store"></i> Selecciona el Local</h3>
+                            <div class="pickup-locations">
+                                <label class="location-card">
+                                    <input type="radio" name="pickupLocation" value="Velasco Astete" required>
+                                    <div class="location-content">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div>
+                                            <h4>Local Velasco Astete</h4>
+                                            <p>Av. Velasco Astete 123, Cusco</p>
+                                            <small>Lun-Dom: 12:00 PM - 11:00 PM</small>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="location-card">
+                                    <input type="radio" name="pickupLocation" value="Av. Grau" required>
+                                    <div class="location-content">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div>
+                                            <h4>Local Av. Grau</h4>
+                                            <p>Av. Grau 456, Cusco</p>
+                                            <small>Lun-Dom: 12:00 PM - 11:00 PM</small>
+                                        </div>
+                                    </div>
+                                </label>
+                                <label class="location-card">
+                                    <input type="radio" name="pickupLocation" value="Larapa" required>
+                                    <div class="location-content">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                        <div>
+                                            <h4>Local Larapa</h4>
+                                            <p>Larapa 789, Cusco</p>
+                                            <small>Lun-Dom: 12:00 PM - 11:00 PM</small>
+                                        </div>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="form-group">
+                                <label for="pickupTime">Hora de Recojo</label>
+                                <input type="time" id="pickupTime" min="12:00" max="23:00">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerNotes">
+                                <i class="fas fa-comment"></i> Notas Adicionales
+                            </label>
+                            <textarea id="customerNotes" rows="3" placeholder="Instrucciones especiales para tu pedido"></textarea>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-credit-card"></i> Método de Pago</h3>
+                            <div class="payment-methods-grid">
+                                <label class="payment-method-card">
+                                    <input type="radio" name="paymentMethod" value="Efectivo" required checked>
+                                    <div class="payment-content">
+                                        <i class="fas fa-money-bill-wave"></i>
+                                        <span>Efectivo</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method-card">
+                                    <input type="radio" name="paymentMethod" value="Tarjeta" required>
+                                    <div class="payment-content">
+                                        <i class="fas fa-credit-card"></i>
+                                        <span>Tarjeta</span>
+                                    </div>
+                                </label>
+                                <label class="payment-method-card">
+                                    <input type="radio" name="paymentMethod" value="Yape/Plin" required>
+                                    <div class="payment-content">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <span>Yape/Plin</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Confirmation -->
+                <div class="checkout-step" id="step3" style="display: none;">
+                    <div class="order-confirmation">
+                        <div class="confirmation-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>Confirma tu Pedido</h3>
+                        <div id="orderSummaryConfirmation"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-modal-footer">
+                <button class="btn btn-secondary" id="btnBack" onclick="previousStep()" style="display: none;">
+                    <i class="fas fa-arrow-left"></i> Atrás
+                </button>
+                <button class="btn btn-primary" id="btnNext" onclick="nextStep()">
+                    Siguiente <i class="fas fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-success" id="btnSubmit" onclick="submitOrder()" style="display: none;">
+                    <i class="fab fa-whatsapp"></i> Enviar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Social Media & Contact -->
+    <section class="social-section">
+        <div class="container">
+            <h2>¡SÍGUENOS EN REDES SOCIALES!</h2>
+            <div class="social-icons">
+                <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Paladar del Inka</h3>
+                    <p>Pizzería artesanal en el corazón de Cusco</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lun - Dom: 12:00 PM - 11:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +51 984 123 456</p>
+                    <p>📧 info@paladardelinka.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 El Paladar del Inka. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51984123456" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+    <script src="js/cart-page.js"></script>
+</body>
+</html> 

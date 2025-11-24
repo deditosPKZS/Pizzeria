@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - El Paladar del Inka</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <a href="index.html"><img src="img/logo.png" alt="El Paladar del Inka"></a>
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html">INICIO</a></li>
+                        <li><a href="nosotros.html">NOSOTROS</a></li>
+                        <li class="dropdown">
+                            <a href="menu.html">MENÚ <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="menu.html#promociones">🎉promociones</a></li>
+                                <li><a href="menu.html#pizzas">🍕 Pizzas</a></li>
+                                <li><a href="menu.html#pastas">🍝 Pastas</a></li>
+                                <li><a href="menu.html#bebidas">🥤 Bebidas</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="galeria.html" class="active">GALERÍA</a></li>
+                        <li><a href="contacto.html">CONTACTO</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="#" class="cart-btn">
+                            🛒 Carrito <span class="cart-count">(0)</span>
+                        </a>
+                        <a href="admin.html" class="admin-btn">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>NUESTRA GALERÍA</h1>
+            <p>Una mirada a nuestras deliciosas creaciones</p>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="gallery-filters">
+                <button class="gallery-filter active" data-category="all">Todas</button>
+                <button class="gallery-filter" data-category="pizzas">Pizzas</button>
+                <button class="gallery-filter" data-category="pastas">Pastas</button>
+                <button class="gallery-filter" data-category="ambiente">Ambiente</button>
+                <button class="gallery-filter" data-category="eventos">Eventos</button>
+            </div>
+
+            <div class="gallery-grid">
+                <!-- Pizza Images -->
+                <div class="gallery-item" data-category="pizzas">
+                    <img src="img/gallery/pizza1.jpg" alt="Pizza Margherita">
+                    <div class="gallery-overlay">
+                        <h3>Pizza Margherita</h3>
+                        <p>Clásica y deliciosa</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pizzas">
+                    <img src="img/gallery/pizza2.jpg" alt="Pizza Capricho">
+                    <div class="gallery-overlay">
+                        <h3>Capricho del Inka</h3>
+                        <p>Nuestra especialidad</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pizzas">
+                    <img src="img/gallery/pizza3.jpg" alt="Pizza Hawaiana">
+                    <div class="gallery-overlay">
+                        <h3>Pizza Hawaiana</h3>
+                        <p>Dulce y salado</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pizzas">
+                    <img src="img/gallery/pizza4.jpg" alt="Pizza Vegetariana">
+                    <div class="gallery-overlay">
+                        <h3>Pizza Vegetariana</h3>
+                        <p>Fresca y saludable</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Pasta Images -->
+                <div class="gallery-item" data-category="pastas">
+                    <img src="img/gallery/pasta1.jpg" alt="Pasta Carbonara">
+                    <div class="gallery-overlay">
+                        <h3>Carbonara</h3>
+                        <p>Cremosa y deliciosa</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastas">
+                    <img src="img/gallery/pasta2.jpg" alt="Pasta Alfredo">
+                    <div class="gallery-overlay">
+                        <h3>Alfredo</h3>
+                        <p>Salsa blanca perfecta</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="pastas">
+                    <img src="img/gallery/pasta3.jpg" alt="Pasta Pesto">
+                    <div class="gallery-overlay">
+                        <h3>Pesto</h3>
+                        <p>Albahaca fresca</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Ambiente Images -->
+                <div class="gallery-item" data-category="ambiente">
+                    <img src="img/gallery/ambiente1.jpg" alt="Interior del restaurante">
+                    <div class="gallery-overlay">
+                        <h3>Nuestro Local</h3>
+                        <p>Ambiente acogedor</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="ambiente">
+                    <img src="img/gallery/ambiente2.jpg" alt="Terraza">
+                    <div class="gallery-overlay">
+                        <h3>Terraza</h3>
+                        <p>Vista panorámica</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="ambiente">
+                    <img src="img/gallery/ambiente3.jpg" alt="Horno de piedra">
+                    <div class="gallery-overlay">
+                        <h3>Horno Artesanal</h3>
+                        <p>Cocción perfecta</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Eventos Images -->
+                <div class="gallery-item" data-category="eventos">
+                    <img src="img/gallery/evento1.jpg" alt="Cumpleaños">
+                    <div class="gallery-overlay">
+                        <h3>Cumpleaños</h3>
+                        <p>Celebraciones especiales</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="eventos">
+                    <img src="img/gallery/evento2.jpg" alt="Eventos corporativos">
+                    <div class="gallery-overlay">
+                        <h3>Eventos Corporativos</h3>
+                        <p>Para empresas</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="eventos">
+                    <img src="img/gallery/evento3.jpg" alt="Reuniones familiares">
+                    <div class="gallery-overlay">
+                        <h3>Reuniones Familiares</h3>
+                        <p>Momentos únicos</p>
+                        <button class="view-btn"><i class="fas fa-search-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram Feed -->
+    <section class="instagram-section">
+        <div class="container">
+            <h2 class="section-title">@PALADARDELINKA EN INSTAGRAM</h2>
+            <div class="title-underline"></div>
+            <p class="instagram-subtitle">Síguenos para más contenido delicioso</p>
+            
+            <div class="instagram-grid">
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post1.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post2.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post3.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post4.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post5.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+                <a href="#" class="instagram-post">
+                    <img src="img/instagram/post6.jpg" alt="Instagram post">
+                    <div class="instagram-overlay">
+                        <i class="fab fa-instagram"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="instagram-cta">
+                <a href="#" class="btn btn-primary">
+                    <i class="fab fa-instagram"></i> Seguir en Instagram
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal for Image Zoom -->
+    <div class="modal" id="imageModal">
+        <span class="modal-close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- Social Media & Contact -->
+    <section class="social-section">
+        <div class="container">
+            <h2>¡SÍGUENOS EN REDES SOCIALES!</h2>
+            <div class="social-icons">
+                <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Paladar del Inka</h3>
+                    <p>Pizzería artesanal en el corazón de Cusco</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lun - Dom: 12:00 PM - 11:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +51 984 123 456</p>
+                    <p>📧 info@paladardelinka.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 El Paladar del Inka. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51984123456" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+    <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Paladar del Inka - Pizzería Cusqueña</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-wrapper">
+                    <div class="logo">
+                        <img src="img/logo.png" alt="El Paladar del Inka">
+                    </div>
+                    <ul class="nav-menu">
+                        <li><a href="index.html" class="active">INICIO</a></li>
+                        <li><a href="nosotros.html">NOSOTROS</a></li>
+                        <li class="dropdown">
+                            <a href="menu.html">MENÚ <i class="fas fa-chevron-down"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="menu.html#promociones">🎉 promociones</a></li>
+                                <li><a href="menu.html#pizzas">🍕 Pizzas</a></li>
+                                <li><a href="menu.html#pastas">🍝 Pastas</a></li>
+                                <li><a href="menu.html#bebidas">🥤 Bebidas</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="galeria.html">GALERÍA</a></li>
+                        <li><a href="contacto.html">CONTACTO</a></li>
+                    </ul>
+                    <div class="nav-actions">
+                        <a href="#" class="cart-btn">
+                            🛒 Carrito <span class="cart-count">(0)</span>
+                        </a>
+                        <a href="admin.html" class="admin-btn">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                    </div>
+                    <button class="mobile-menu-toggle">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">EL PALADAR DEL INKA</h1>
+            <p class="hero-subtitle">¡ES MOMENTO DE <strong>COMPARTIR</strong> CON LA FAMILIA Y <strong>DISFRUTAR</strong> CON LOS AMIGOS!</p>
+            <div class="hero-buttons">
+                <a href="menu.html" class="btn btn-primary">Ver Menú Completo</a>
+                <a href="#popular" class="btn btn-secondary">Pizzas Populares</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Popular Pizzas Section -->
+    <section class="popular-pizzas" id="popular">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">NUESTRAS PIZZAS MÁS PEDIDAS</h2>
+                <div class="title-underline"></div>
+            </div>
+
+            <div class="pizzas-grid">
+                <!-- Pizza 1 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1601924582975-7c31a5078157?q=80&w=800" alt="Pachamamá">
+                        <div class="pizza-badge">Popular</div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3>PACHAMAMÁ - Ex Presidencial</h3>
+                        <p>Chorizo, tocino, salchicha y jamón York.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 35.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 2 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1548369937-47519962c11a?q=80&w=800" alt="Capricho del Inka">
+                        <div class="pizza-badge best-seller">Best Seller</div>
+                    </div>
+                    <div class="pizza-info">
+                        <h3>CAPRICHO DEL INKA</h3>
+                        <p>Tocino, peperoni, cebolla, aceituna y pimentón.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 38.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 3 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1594007654729-407eedc4be0f?q=80&w=800" alt="Wiracocha">
+                    </div>
+                    <div class="pizza-info">
+                        <h3>WIRACOCHA</h3>
+                        <p>Jamón, tocino, calabresa, champiñón, aceituna, cebolla y pimentón.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 40.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 4 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?q=80&w=800" alt="Sipas">
+                    </div>
+                    <div class="pizza-info">
+                        <h3>SIPAS - Ex Casa</h3>
+                        <p>Jamón inglés, chorizo y tocino.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 36.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 5 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800" alt="Mama Ocllo">
+                    </div>
+                    <div class="pizza-info">
+                        <h3>MAMA OCLLO - Ex Super Inka</h3>
+                        <p>Jamón, chorizo, tocino, salchicha, champiñón.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 42.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pizza 6 -->
+                <div class="pizza-card">
+                    <div class="pizza-image">
+                        <img src="https://images.unsplash.com/photo-1571997478779-2adcbbe9ab2b?q=80&w=800" alt="Paladar del Inka">
+                    </div>
+                    <div class="pizza-info">
+                        <h3>PALADAR DEL INKA</h3>
+                        <p>Jamón, salame, tocino, huevo y tomate.</p>
+                        <div class="pizza-footer">
+                            <span class="price">S/ 39.00</span>
+                            <button class="btn-add-cart">Agregar <i class="fas fa-shopping-cart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-all-btn">
+                <a href="menu.html" class="btn btn-primary">Ver Todo el Menú</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media & Contact -->
+    <section class="social-section">
+        <div class="container">
+            <h2>¡SÍGUENOS EN REDES SOCIALES!</h2>
+            <div class="social-icons">
+                <a href="#" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon facebook"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="social-icon tiktok"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="social-icon whatsapp"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>El Paladar del Inka</h3>
+                    <p>Pizzería artesanal en el corazón de Cusco</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Horarios</h3>
+                    <p>Lun - Dom: 12:00 PM - 11:00 PM</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p>📞 +51 984 123 456</p>
+                    <p>📧 info@paladardelinka.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 El Paladar del Inka. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/51984123456" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
